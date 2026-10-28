@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "ads",
-      "source": "./plugins/ads",
+      "name": "dup-anuncios",
+      "source": "./plugins/dup-anuncios",
       "description": "Metodología creativa Alquimia para anuncios: ángulos, reframes, captación, retargeting y estilo."
     }
   ]
