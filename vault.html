@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DespegUP Skills Vault</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --surface-2: #f0f0ec;
+    --text: #1d1d1b;
+    --muted: #63635e;
+    --border: #e2e2dc;
+    --accent: #e8590c;
+    --accent-soft: #fff1e8;
+    --code-bg: #1f1f1d;
+    --code-text: #f3f3ef;
+    --ok: #2f9e44;
+    --radius: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161615;
+      --surface: #1f1f1d;
+      --surface-2: #2a2a27;
+      --text: #ececE8;
+      --muted: #a3a39c;
+      --border: #34342f;
+      --accent: #ff8a3d;
+      --accent-soft: #3a2416;
+      --code-bg: #0f0f0e;
+      --code-text: #ececE8;
+      --ok: #51cf66;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161615;
+    --surface: #1f1f1d;
+    --surface-2: #2a2a27;
+    --text: #ececE8;
+    --muted: #a3a39c;
+    --border: #34342f;
+    --accent: #ff8a3d;
+    --accent-soft: #3a2416;
+    --code-bg: #0f0f0e;
+    --code-text: #ececE8;
+    --ok: #51cf66;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 80px; }
+
+  header { padding: 48px 0 24px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 6px 0 12px; }
+  h2 { font-size: 24px; margin: 48px 0 12px; }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 680px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pill {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    background: var(--surface-2); color: var(--muted); font-size: 13px; border: 1px solid var(--border);
+  }
+  .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
+
+  .toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0 20px; }
+  .toolbar input {
+    flex: 1 1 260px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font: inherit;
+  }
+  .toolbar button, .copy {
+    font: inherit; font-size: 13px; cursor: pointer; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 12px;
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; text-decoration: none; color: inherit; display: block; transition: border-color .15s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 { margin: 0 0 6px; font-family: ui-monospace, Consolas, monospace; font-size: 17px; }
+  .card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--border); border-radius: var(--radius); }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; margin-top: 16px;
+  }
+  .plugin { scroll-margin-top: 16px; margin-top: 40px; }
+  .plugin-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .plugin-head h2 { margin: 0; font-family: ui-monospace, Consolas, monospace; }
+
+  ol.steps { padding-left: 20px; margin: 0 0 12px; }
+  ol.steps li { margin-bottom: 10px; }
+
+  .cmd { position: relative; margin: 8px 0 12px; }
+  pre {
+    margin: 0; background: var(--code-bg); color: var(--code-text); border-radius: 10px;
+    padding: 14px 16px; padding-right: 76px; overflow-x: auto; font: 14px/1.5 ui-monospace, Consolas, monospace;
+  }
+  .cmd .copy {
+    position: absolute; top: 8px; right: 8px; background: transparent; color: var(--code-text);
+    border-color: rgba(255,255,255,.25); padding: 4px 10px;
+  }
+  .cmd .copy.done { color: var(--ok); border-color: var(--ok); }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: var(--surface-2); padding: 1px 6px; border-radius: 5px; }
+  pre code { background: none; padding: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 8px 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+
+  .note {
+    border-left: 3px solid var(--accent); background: var(--accent-soft);
+    padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 12px 0; font-size: 15px;
+  }
+  ul.files { margin: 0; padding-left: 20px; }
+  ul.files li { margin-bottom: 4px; }
+  footer { color: var(--muted); font-size: 14px; margin-top: 56px; border-top: 1px solid var(--border); padding-top: 20px; }
+
+  @media (max-width: 560px) {
+    .panel { padding: 18px; }
+    th, td { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">DespegUP · Marketplace privado</div>
+    <h1>Skills Vault</h1>
+    <p class="lead">Catálogo de los plugins de Claude Code que construimos en DespegUP: para qué sirve cada uno, cómo se instala en un proyecto y cómo se usa.</p>
+    <div class="meta">
+      <span class="pill accent">Marketplace: despegup</span>
+      <span class="pill">Repo privado: j0hns4nch3zcd3v/despegup-skills</span>
+      <span class="pill" id="count"></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Plugins</h2>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Buscar por nombre, uso o palabra clave…" aria-label="Buscar plugins">
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>Antes de instalar: registrar el marketplace</h2>
+    <p>Se hace <strong>una sola vez por ordenador</strong>. Después puedes instalar cualquier plugin del vault en el proyecto que quieras.</p>
+
+    <div class="panel">
+      <h3 style="margin-top:0">Opción A · Carpeta local (tu ordenador)</h3>
+      <p>Tus ediciones se aplican al momento, sin hacer push.</p>
+      <div class="cmd"><pre><code>claude plugin marketplace add D:\claude-workspace\despegup-skills</code></pre></div>
+
+      <h3>Opción B · Desde GitHub (otros ordenadores o el equipo)</h3>
+      <p>Necesita acceso al repo privado y sesión de git (<code>gh auth login</code> o SSH).</p>
+      <div class="cmd"><pre><code>claude plugin marketplace add j0hns4nch3zcd3v/despegup-skills</code></pre></div>
+
+      <p>Comprobar que está registrado:</p>
+      <div class="cmd"><pre><code>claude plugin marketplace list</code></pre></div>
+    </div>
+
+    <h3>¿Qué alcance uso al instalar?</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Alcance</th><th>Dónde se guarda</th><th>Quién lo tiene</th><th>Cuándo usarlo</th></tr></thead>
+        <tbody>
+          <tr><td><code>--scope local</code></td><td><code>.claude/settings.local.json</code> (no se sube a git)</td><td>Solo tú, en ese proyecto</td><td><strong>Por defecto.</strong> Proyectos donde lo quieres tú.</td></tr>
+          <tr><td><code>--scope project</code></td><td><code>.claude/settings.json</code> (se sube a git)</td><td>Todo el equipo del proyecto</td><td>Cuando el equipo también debe usarlo (ver “Compartir con el equipo”).</td></tr>
+          <tr><td><code>--scope user</code></td><td>Tu configuración global</td><td>Tú, en todos los proyectos</td><td>No lo usamos: instalamos solo donde interesa.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="detalle"></section>
+
+  <section>
+    <h2>Compartir con el equipo en un proyecto</h2>
+    <p>Añade esto al <code>.claude/settings.json</code> del proyecto y súbelo. Al abrir el proyecto, Claude Code ofrece instalar el marketplace y los plugins. Cada persona necesita acceso al repo privado.</p>
+    <div class="cmd"><pre><code>{
+  "extraKnownMarketplaces": {
+    "despegup": {
+      "source": { "source": "github", "repo": "j0hns4nch3zcd3v/despegup-skills" }
+    }
+  },
+  "enabledPlugins": {
+    "dup-anuncios@despegup": true
+  }
+}</code></pre></div>
+  </section>
+
+  <section>
+    <h2>Mantener el vault</h2>
+    <div class="panel">
+      <h3 style="margin-top:0">Actualizar un plugin</h3>
+      <ol class="steps">
+        <li>Edita los archivos del plugin en <code>plugins/&lt;plugin&gt;/</code>.</li>
+        <li>Sube <code>version</code> en <code>plugins/&lt;plugin&gt;/.claude-plugin/plugin.json</code> (p. ej. 1.2.0 → 1.3.0). Sin esto, Claude Code no detecta el cambio.</li>
+        <li>Actualiza su ficha en este archivo (<code>vault.html</code>, lista <code>PLUGINS</code>).</li>
+        <li>Valida, haz commit y push:</li>
+      </ol>
+      <div class="cmd"><pre><code>claude plugin validate .
+git add -A
+git commit -m "dup-anuncios v1.3.0: ..."
+git push</code></pre></div>
+      <p>En cada proyecto donde esté instalado:</p>
+      <div class="cmd"><pre><code>claude plugin marketplace update despegup
+claude plugin update &lt;plugin&gt;@despegup</code></pre></div>
+
+      <h3>Añadir un plugin nuevo</h3>
+      <ol class="steps">
+        <li>Crea <code>plugins/&lt;plugin&gt;/.claude-plugin/plugin.json</code> y sus skills en <code>plugins/&lt;plugin&gt;/skills/&lt;skill&gt;/SKILL.md</code>.</li>
+        <li>Añádelo a la lista <code>plugins</code> de <code>.claude-plugin/marketplace.json</code>.</li>
+        <li>Copia un objeto de la lista <code>PLUGINS</code> al final de este archivo y rellénalo.</li>
+        <li>Valida, haz commit y push.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    DespegUP Skills Vault · Repositorio privado: contiene metodología de formación de pago. No compartir fuera del equipo.
+  </footer>
+</div>
+
+<script>
+/*
+  Fichas del vault. Para añadir un plugin, copia un objeto y rellénalo.
+  Campos: id, nombre, version, estado, resumen, paraQue[], skills[{nombre, comando, descripcion, modos[{modo, cuando, entrega}], ejemplos[], archivos[]}], requisitos[], notas[]
+*/
+const PLUGINS = [
+  {
+    id: "dup-anuncios",
+    nombre: "dup-anuncios",
+    version: "1.2.0",
+    estado: "Activo",
+    resumen: "Criterio de ángulos publicitarios para crear, revisar y auditar anuncios de captación y retargeting.",
+    etiquetas: ["anuncios", "ángulos", "hooks", "Meta Ads", "retargeting", "copy"],
+    paraQue: [
+      "Auditar un anuncio, guion, copy, hook o parrilla de ángulos contra un checklist de 10 puntos y devolver los 3 arreglos de mayor impacto con la reescritura concreta.",
+      "Generar 3-5 ángulos express listos para producir (premisa, escena, emoción, ganchos, prueba, transición y estilos).",
+      "Trabajar en profundidad: mapa de creencias y reframes, un ángulo capa a capa, 15 ángulos de captación o 15 de retargeting por audiencia.",
+      "Decidir estilos, formatos y nivel de producción de una campaña (Meta, YouTube, TikTok) en infoproductos, lanzamientos y evergreen."
+    ],
+    skills: [
+      {
+        nombre: "angulos",
+        comando: "/dup-anuncios:angulos",
+        descripcion: "Se activa sola cuando trabajas con anuncios, hooks, guiones, copys, ángulos, dolores, creencias u objeciones. También puedes llamarla directamente con el comando.",
+        modos: [
+          { modo: "Auditar", cuando: "Pegas un anuncio, guion, copy, hook o tabla de ángulos", entrega: "Veredicto en una línea, checklist ✅ ⚠️ ❌ y 3 arreglos con reescritura" },
+          { modo: "Express", cuando: "Pides ideas, ángulos o hooks para una campaña o pieza", entrega: "3-5 fichas de ángulo de al menos 3 categorías distintas" },
+          { modo: "Profundo", cuando: "Pides mapa de creencias, 15 ángulos, retargeting por audiencia o un ángulo capa a capa", entrega: "Flujo por fases con tu validación entre fase y fase" }
+        ],
+        ejemplos: [
+          "/dup-anuncios:angulos audita este anuncio: [pega el guion]",
+          "/dup-anuncios:angulos dame 5 ángulos express para [oferta] dirigidos a [avatar]",
+          "/dup-anuncios:angulos modo profundo: mapa de creencias del avatar de docs/avatar.md",
+          "/dup-anuncios:angulos 15 ángulos de retargeting para quien vio la VSL y no compró"
+        ],
+        archivos: [
+          ["capas-de-angulo.md", "Un ángulo capa a capa: dolor → situación → emoción → transición"],
+          ["creencias-y-reframes.md", "Creencias limitantes, falsas creencias, objeciones y reframes"],
+          ["captacion.md", "15 ángulos de captación para audiencia fría"],
+          ["retargeting.md", "15 ángulos de retargeting por audiencia y ventana"],
+          ["estilo-y-ejecucion.md", "Estilos, formatos, producción y reglas de Meta"],
+          ["mapa-investigacion.md", "Qué bloque de la investigación del avatar alimenta cada parte"]
+        ]
+      }
+    ],
+    requisitos: [
+      "Funciona mejor si el proyecto tiene en archivos (p. ej. docs/) o en el CLAUDE.md: avatar y su situación, oferta (transformación, mecanismo y pruebas), temperatura y nivel de conciencia.",
+      "Si falta algo crítico, la skill lo pide en un solo mensaje antes de generar. Plataforma por defecto: Meta Ads."
+    ],
+    notas: [
+      "Basado en la metodología Alquimia. Contenido de formación de pago: el repo debe seguir siendo privado."
+    ]
+  }
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cmd = text => `<div class="cmd"><pre><code>${esc(text)}</code></pre></div>`;
+
+function renderGrid(filter = "") {
+  const q = filter.trim().toLowerCase();
+  const list = PLUGINS.filter(p => !q || JSON.stringify(p).toLowerCase().includes(q));
+  document.getElementById("grid").innerHTML = list.length
+    ? list.map(p => `
+      <a class="card" href="#${esc(p.id)}">
+        <h3>${esc(p.nombre)}</h3>
+        <p>${esc(p.resumen)}</p>
+        <div class="meta">
+          <span class="pill accent">v${esc(p.version)}</span>
+          <span class="pill">${esc(p.estado)}</span>
+          <span class="pill">${p.skills.length} skill${p.skills.length === 1 ? "" : "s"}</span>
+        </div>
+      </a>`).join("")
+    : `<div class="empty">Ningún plugin coincide con “${esc(filter)}”.</div>`;
+  document.querySelectorAll(".plugin").forEach(el => {
+    const p = PLUGINS.find(x => x.id === el.id);
+    el.hidden = !list.includes(p);
+  });
+}
+
+function renderDetail() {
+  document.getElementById("detalle").innerHTML = PLUGINS.map(p => `
+    <article class="plugin" id="${esc(p.id)}">
+      <div class="panel">
+        <div class="plugin-head">
+          <h2>${esc(p.nombre)}</h2>
+          <div class="meta" style="margin:0">
+            <span class="pill accent">v${esc(p.version)}</span>
+            <span class="pill">${esc(p.estado)}</span>
+          </div>
+        </div>
+        <p class="lead" style="margin-top:12px">${esc(p.resumen)}</p>
+        <div class="meta">${p.etiquetas.map(t => `<span class="pill">${esc(t)}</span>`).join("")}</div>
+
+        <h3>Para qué sirve</h3>
+        <ul>${p.paraQue.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+
+        <h3>Cómo se instala en un proyecto</h3>
+        <ol class="steps">
+          <li>Registra el marketplace si aún no lo has hecho (ver sección de arriba).</li>
+          <li>Abre una terminal en la raíz del proyecto donde lo quieres e instala:</li>
+        </ol>
+        ${cmd(`claude plugin install ${p.id}@despegup --scope local`)}
+        <p>Para que lo tenga todo el equipo del proyecto, usa <code>--scope project</code>. Dentro de Claude Code también puedes usar <code>/plugin install ${esc(p.id)}@despegup</code>.</p>
+        <p>Desinstalar de ese proyecto:</p>
+        ${cmd(`claude plugin uninstall ${p.id}@despegup --scope local`)}
+
+        ${p.skills.map(s => `
+          <h3>Cómo se usa · skill <code>${esc(s.nombre)}</code></h3>
+          <p>${esc(s.descripcion)}</p>
+          ${cmd(s.comando + " …")}
+          ${s.modos?.length ? `
+            <div class="table-wrap"><table>
+              <thead><tr><th>Modo</th><th>Cuándo</th><th>Qué entrega</th></tr></thead>
+              <tbody>${s.modos.map(m => `<tr><td><strong>${esc(m.modo)}</strong></td><td>${esc(m.cuando)}</td><td>${esc(m.entrega)}</td></tr>`).join("")}</tbody>
+            </table></div>` : ""}
+          ${s.ejemplos?.length ? `<p><strong>Ejemplos</strong></p>${s.ejemplos.map(cmd).join("")}` : ""}
+          ${s.archivos?.length ? `
+            <p><strong>Referencias que consulta</strong> (en <code>plugins/${esc(p.id)}/skills/${esc(s.nombre)}/references/</code>)</p>
+            <ul class="files">${s.archivos.map(([f, d]) => `<li><code>${esc(f)}</code>: ${esc(d)}</li>`).join("")}</ul>` : ""}
+        `).join("")}
+
+        ${p.requisitos?.length ? `<h3>Qué necesita del proyecto</h3><ul>${p.requisitos.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${p.notas?.length ? p.notas.map(n => `<div class="note">${esc(n)}</div>`).join("") : ""}
+      </div>
+    </article>`).join("");
+}
+
+function addCopyButtons() {
+  document.querySelectorAll(".cmd").forEach(box => {
+    if (box.querySelector(".copy")) return;
+    const btn = document.createElement("button");
+    btn.className = "copy";
+    btn.type = "button";
+    btn.textContent = "Copiar";
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(box.querySelector("code").textContent);
+        btn.textContent = "Copiado";
+        btn.classList.add("done");
+        setTimeout(() => { btn.textContent = "Copiar"; btn.classList.remove("done"); }, 1500);
+      } catch {
+        btn.textContent = "Selecciona y copia";
+      }
+    });
+    box.appendChild(btn);
+  });
+}
+
+document.getElementById("count").textContent = `${PLUGINS.length} plugin${PLUGINS.length === 1 ? "" : "s"}`;
+renderDetail();
+renderGrid();
+addCopyButtons();
+document.getElementById("search").addEventListener("input", e => renderGrid(e.target.value));
+</script>
+</body>
+</html>

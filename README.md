@@ -2,6 +2,8 @@
 
 Marketplace privado de plugins de Claude Code de DespegUP.
 
+Catálogo con la documentación de cada plugin (para qué sirve, cómo se instala y cómo se usa): abre [`vault.html`](vault.html) en el navegador.
+
 | Plugin | Skill | Para qué |
 |---|---|---|
 | `dup-anuncios` | `/dup-anuncios:angulos` | Criterio de ángulos de la metodología Alquimia: auditar anuncios, generar ángulos express y flujos profundos (Deep Layer, Reframe Engine, Angle Forge captación y retargeting) |
@@ -75,8 +77,9 @@ Cada persona necesita acceso al repo privado. Al abrir el proyecto y aceptar la 
 ## 5. Actualizar
 
 1. Edita los archivos y **sube el `version`** en `plugins/dup-anuncios/.claude-plugin/plugin.json` (p. ej. 1.0.0 → 1.1.0). Si no lo subes, Claude Code no detecta la actualización.
-2. Haz `git push`.
-3. En cada equipo: `/plugin` → Marketplaces → despegup → Update, o desde la terminal:
+2. Actualiza la ficha del plugin en `vault.html` (lista `PLUGINS`).
+3. Haz `git push`.
+4. En cada equipo: `/plugin` → Marketplaces → despegup → Update, o desde la terminal:
 
 ```bash
 claude plugin marketplace update despegup
