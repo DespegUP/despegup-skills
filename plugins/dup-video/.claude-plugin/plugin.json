@@ -1,0 +1,10 @@
+{
+  "name": "dup-video",
+  "description": "Análisis de vídeo con ojos de editor: por qué retiene o se viraliza y receta replicable para el editor (Gemini CLI + ffmpeg).",
+  "version": "1.0.0",
+  "author": {
+    "name": "DespegUP",
+    "email": "john@despegup.com"
+  },
+  "keywords": ["video", "edicion", "reels", "tiktok", "retencion", "gemini"]
+}

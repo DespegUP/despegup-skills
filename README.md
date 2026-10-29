@@ -7,6 +7,8 @@ Catálogo con la documentación de cada plugin (para qué sirve, cómo se instal
 | Plugin | Skill | Para qué |
 |---|---|---|
 | `dup-anuncios` | `/dup-anuncios:angulos` | Criterio de ángulos de la metodología Alquimia: auditar anuncios, generar ángulos express y flujos profundos (Deep Layer, Reframe Engine, Angle Forge captación y retargeting) |
+| `dup-video` | `/dup-video:analisis-edicion` | Analiza cómo está editado un vídeo (hook, cadencia, planos, zooms, textos, tipografías, animaciones, voz, sonido), por qué retiene y una receta para el editor |
+| `dup-video` | `/dup-video:doctor` | Comprueba que está todo listo (CLI `gemini-api`, clave, saldo, `ffmpeg`, `yt-dlp`) y dice cómo arreglar lo que falte. Pásalo la primera vez |
 
 > ⚠️ Mantén este repositorio **privado**. Contiene metodología de un programa de formación (Alquimia).
 
@@ -52,6 +54,18 @@ La skill se activa sola cuando trabajas con anuncios, hooks, guiones o ángulos.
 /dup-anuncios:angulos dame 5 ángulos express para [oferta] dirigidos a [avatar]
 /dup-anuncios:angulos modo profundo: mapa de creencias del avatar de docs/avatar.md
 ```
+
+```
+/dup-video:analisis-edicion analiza la edición de C:/ruta/reel.mp4 — tuvo 1,2 M views en Instagram
+/dup-video:analisis-edicion compara la edición de estos 5 reels y dame una receta para el editor
+```
+
+**dup-video necesita configuración previa** (una vez por equipo):
+
+1. CLI oficial `gemini-api` instalado (`gemini-api version` debe responder).
+2. Clave de la API creada en https://aistudio.google.com/apikey y guardada **desde tu terminal** con `gemini-api configure --interactive`. El proyecto de AI Studio necesita saldo.
+3. `ffmpeg` en el PATH (Windows: `winget install Gyan.FFmpeg`). Opcional: `pip install yt-dlp` para URLs de TikTok/Instagram.
+4. Comprueba todo con `/dup-video:doctor`.
 
 Funciona mejor si el proyecto tiene la investigación del avatar, la oferta y el contexto de la marca en archivos (por ejemplo, en `docs/`) o en el `CLAUDE.md`.
 
@@ -102,6 +116,15 @@ claude plugin validate .
 ```
 despegup-skills/
 ├── .claude-plugin/marketplace.json
+├── plugins/dup-video/
+│   ├── .claude-plugin/plugin.json
+│   ├── skills/analisis-edicion/
+│   │   ├── SKILL.md
+│   │   ├── scripts/analizar_edicion.py   (ffmpeg + gemini-api)
+│   │   └── prompts/                      (sistema.md, analisis.md: editables)
+│   └── skills/doctor/
+│       ├── SKILL.md
+│       └── scripts/doctor.py             (diagnóstico de requisitos)
 └── plugins/dup-anuncios/
     ├── .claude-plugin/plugin.json
     └── skills/angulos/

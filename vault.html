@@ -290,6 +290,71 @@ const PLUGINS = [
     notas: [
       "Basado en la metodología Alquimia. Contenido de formación de pago: el repo debe seguir siendo privado."
     ]
+  },
+  {
+    id: "dup-video",
+    nombre: "dup-video",
+    version: "1.0.0",
+    estado: "Activo",
+    resumen: "Analiza cómo está editado un vídeo con ojos de editor: por qué retiene o se viraliza y una receta replicable para pasársela a un editor.",
+    etiquetas: ["vídeo", "edición", "reels", "TikTok", "retención", "Gemini"],
+    paraQue: [
+      "Desmontar un Reel, TikTok, Short, anuncio o vídeo de YouTube: hook fotograma a fotograma, cadencia, cambios de plano, zooms, textos, tipografías, animaciones, cuándo habla la persona, sonido y color.",
+      "Explicar por qué retiene o se viraliza, ligando cada razón a una decisión de edición con timestamp.",
+      "Sacar una receta para el editor con parámetros concretos (duración de plano, escalas de zoom, estilo de subtítulos en HEX, SFX, estructura con tiempos, pasos en CapCut y Premiere).",
+      "Comparar varios vídeos y quedarse con los patrones que se repiten en los que mejor funcionan."
+    ],
+    skills: [
+      {
+        nombre: "analisis-edicion",
+        comando: "/dup-video:analisis-edicion",
+        descripcion: "Se activa sola cuando pides analizar la edición de un vídeo, por qué funciona un reel o un brief para el editor. Acepta archivos locales y URLs.",
+        modos: [
+          { modo: "Un vídeo", cuando: "Pasas un archivo o URL y preguntas cómo está editado o por qué funciona", entrega: "Informe .md de 14 secciones + storyboard + hoja del hook + transcripción con tiempos" },
+          { modo: "Comparativa", cuando: "Pasas varios vídeos", entrega: "Un informe por vídeo + comparativa-edicion.md con tabla de patrones y receta unificada" }
+        ],
+        ejemplos: [
+          "/dup-video:analisis-edicion analiza la edición de C:/ruta/reel.mp4 — tuvo 1,2 M views en Instagram",
+          "/dup-video:analisis-edicion por qué funciona este TikTok: https://www.tiktok.com/@usuario/video/123",
+          "/dup-video:analisis-edicion compara la edición de estos 5 reels y dame una receta para el editor",
+          "/dup-video:analisis-edicion céntrate en los subtítulos y los SFX de reel.mp4"
+        ],
+        archivos: [
+          ["scripts/analizar_edicion.py", "Mide con ffmpeg, transcribe y analiza con gemini-api (solo biblioteca estándar de Python)"],
+          ["prompts/sistema.md", "Rol de editor senior y reglas de rigor"],
+          ["prompts/analisis.md", "Las 14 secciones del informe: edítalo para cambiar qué se analiza"]
+        ]
+      },
+      {
+        nombre: "doctor",
+        comando: "/dup-video:doctor",
+        descripcion: "Comprueba que el equipo está listo para analizar vídeos y dice el paso exacto para arreglar cada fallo. Pásalo la primera vez y siempre que el análisis falle por clave, saldo o una herramienta.",
+        modos: [
+          { modo: "Diagnóstico", cuando: "Primera instalación o algo falla", entrega: "Tabla OK / AVISO / FALTA de CLI gemini-api, clave, saldo (llamada mínima), ffmpeg, ffprobe, Python y yt-dlp, con cómo arreglarlo" },
+          { modo: "Sin gasto", cuando: "No quieres hacer la llamada de prueba", entrega: "El mismo diagnóstico con --sin-llamada (no comprueba saldo)" }
+        ],
+        ejemplos: [
+          "/dup-video:doctor",
+          "/dup-video:doctor no me funciona el análisis de vídeo",
+          "/dup-video:doctor ¿qué necesito para usar dup-video?"
+        ],
+        archivos: [
+          ["scripts/doctor.py", "Diagnóstico de requisitos con el arreglo de cada fallo"]
+        ]
+      }
+    ],
+    requisitos: [
+      "Configuración previa, una vez por equipo, en este orden:",
+      "1. CLI oficial gemini-api instalado (gemini-api version debe responder).",
+      "2. Clave de la API creada en https://aistudio.google.com/apikey y guardada desde tu terminal con gemini-api configure --interactive. Nunca la pegues en el chat. El proyecto de Google AI Studio necesita saldo.",
+      "3. ffmpeg y ffprobe en el PATH (Windows: winget install Gyan.FFmpeg).",
+      "4. Opcional: yt-dlp para URLs de TikTok, Instagram o X (pip install yt-dlp). YouTube y los archivos locales no lo necesitan.",
+      "5. Comprueba todo con /dup-video:doctor."
+    ],
+    notas: [
+      "Cada análisis sube el vídeo a la Files API de Gemini (caduca a las 48 h) y hace dos llamadas: transcripción y análisis.",
+      "Usa --dry-run para medir y validar sin gastar créditos."
+    ]
   }
 ];
 
