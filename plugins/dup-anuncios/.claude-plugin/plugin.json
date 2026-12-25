@@ -1,10 +1,10 @@
 {
   "name": "dup-anuncios",
-  "description": "Creatividades para anuncios: criterio de ángulos Alquimia y fábrica de tandas 2x5 con biblioteca de ángulos, ganchos y formatos.",
+  "description": "Creatividades para anuncios: criterio de ángulos y fábrica de tandas 2x5 con biblioteca de ángulos, ganchos y formatos.",
   "version": "1.3.0",
   "author": {
     "name": "DespegUP",
     "email": "john@despegup.com"
   },
-  "keywords": ["anuncios", "angulos", "meta-ads", "copywriting", "alquimia", "tandas", "formatos"]
+  "keywords": ["anuncios", "angulos", "meta-ads", "copywriting", "tandas", "formatos"]
 }

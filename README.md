@@ -6,13 +6,13 @@ Catálogo con la documentación de cada plugin (para qué sirve, cómo se instal
 
 | Plugin | Skill | Para qué |
 |---|---|---|
-| `dup-anuncios` | `/dup-anuncios:angulos` | Criterio de ángulos de la metodología Alquimia: auditar anuncios, generar ángulos express y flujos profundos (Deep Layer, Reframe Engine, Angle Forge captación y retargeting) |
+| `dup-anuncios` | `/dup-anuncios:angulos` | Criterio de ángulos: auditar anuncios, generar ángulos express y flujos profundos (Deep Layer, Reframe Engine, Angle Forge captación y retargeting) |
 | `dup-anuncios` | `/dup-anuncios:dup-fabrica-anuncios` | Fabrica tandas de anuncios (campaña 2x5): 78 ángulos, 64 ganchos y 50 formatos, matriz de piezas validada por script, guiones e iteración con datos |
 | `dup-reels` | `/dup-reels:dup-fabrica-reels` | Guiones de reels orgánicos: tandas, 10 estructuras, esqueleto de retención, reciclado de pódcast o directos y plan de grabación |
 | `dup-video` | `/dup-video:analisis-edicion` | Analiza cómo está editado un vídeo (hook, cadencia, planos, zooms, textos, tipografías, animaciones, voz, sonido), por qué retiene y una receta para el editor |
 | `dup-video` | `/dup-video:doctor` | Comprueba que está todo listo (CLI `gemini-api`, clave, saldo, `ffmpeg`, `yt-dlp`) y dice cómo arreglar lo que falte. Pásalo la primera vez |
 
-> ⚠️ Mantén este repositorio **privado**. Contiene metodología y bibliotecas de programas de formación de pago (Alquimia, entre otros).
+> ⚠️ Mantén este repositorio **privado**. Contiene metodología y bibliotecas de programas de formación de pago.
 
 ## 1. Subirlo a GitHub (una sola vez)
 
