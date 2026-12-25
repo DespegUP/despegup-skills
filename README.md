@@ -20,7 +20,7 @@ Catálogo con la documentación de cada plugin (para qué sirve, cómo se instal
 cd despegup-skills
 git init
 git add .
-git commit -m "Plugin alquimia v1.0.0"
+git commit -m "Primera versión"
 gh repo create DespegUP/despegup-skills --private --source=. --push
 ```
 
