@@ -1,0 +1,254 @@
+{
+ "proyecto": "demo-26",
+ "por_nivel": 2,
+ "piezas": {
+  "ganchos": {
+   "H01": {
+    "angulo": 5,
+    "texto": "Estudias inglés todos los días y sigues sin entender a los clientes.",
+    "pantalla": "Estudias… y no te enteras"
+   },
+   "H02": {
+    "angulo": 7,
+    "texto": "Para atender mesas en inglés no necesitas saber inglés.",
+    "pantalla": "No necesitas «saber inglés»"
+   },
+   "H03": {
+    "angulo": 1,
+    "texto": "Se sientan seis, te hablan rápido y tú sonríes sin haber entendido nada.",
+    "pantalla": "Mesa de 6. En inglés."
+   },
+   "H04": {
+    "angulo": 8,
+    "texto": "¿Academia dos años o seguir señalando la carta con el dedo?",
+    "pantalla": "¿Academia o señalar la carta?"
+   },
+   "H05": {
+    "angulo": 22,
+    "texto": "Una mesa en inglés son siempre las mismas siete conversaciones.",
+    "pantalla": "Las 7 conversaciones"
+   },
+   "H06": {
+    "angulo": 26,
+    "texto": "Quince minutos antes del turno. Una conversación al día.",
+    "pantalla": "15 min antes del turno"
+   },
+   "H07": {
+    "angulo": 47,
+    "texto": "Te enseño qué vas a ver en la clase gratuita, minuto a minuto.",
+    "pantalla": "La clase, por dentro"
+   },
+   "H08": {
+    "angulo": 50,
+    "texto": "Si quieres sacarte un título oficial, esta clase no es para ti.",
+    "pantalla": "No es para todos"
+   },
+   "H09": {
+    "angulo": 61,
+    "texto": "Llévate gratis la primera conversación, aunque no vengas a la clase.",
+    "pantalla": "Gratis: conversación 1"
+   },
+   "H10": {
+    "angulo": 56,
+    "texto": "El jueves a las 18:00 doy la clase. Y no queda grabada.",
+    "pantalla": "Jueves · 18:00"
+   }
+  },
+  "cuerpos": {
+   "B01": {
+    "angulo": 5,
+    "prueba": "cuenta en pantalla",
+    "objecion": "ya probé algo así",
+    "texto": "El error es estudiar inglés general. Mira los temas de cualquier curso: la familia, las vacaciones, el tiempo. Ahora mira una mesa: alergias, puntos de la carne, dividir la cuenta. No coincide casi nada. Por eso te esfuerzas y no lo notas en el turno."
+   },
+   "B02": {
+    "angulo": 7,
+    "prueba": "lógica del mecanismo",
+    "objecion": "es complicado",
+    "texto": "Nos han enseñado que primero va el idioma y luego el trabajo. En sala es al revés: entras, saludas, tomas nota, resuelves y cobras. Son situaciones que se repiten, y las que se repiten se ensayan."
+   },
+   "B03": {
+    "angulo": 1,
+    "prueba": "autodiagnóstico",
+    "objecion": "no es para tanto",
+    "texto": "Vuelves a la barra y pides a un compañero que vaya él. Otra vez. No es que no valgas: nadie te ha hecho practicar esa conversación. Y mientras, las mesas de fuera se las queda otro."
+   },
+   "B04": {
+    "angulo": 8,
+    "prueba": "analogía",
+    "objecion": "no tengo tiempo",
+    "texto": "La academia te pide dos años y unos horarios que en hostelería no existen. Señalar la carta te saca del apuro, pero no de la vergüenza. Hay una tercera vía: ensayar solo lo que pasa en una mesa, como se ensaya una obra."
+   },
+   "B05": {
+    "angulo": 22,
+    "prueba": "demostración",
+    "objecion": "mi caso es distinto",
+    "texto": "Bienvenida, bebidas, alergias, recomendación, queja, cuenta y despedida. Escucha la de alergias: «Any allergies I should know about?». Una pregunta y dos respuestas posibles. Da igual si es un chiringuito o un hotel. Lo llamamos el Guion de Sala."
+   },
+   "B06": {
+    "angulo": 26,
+    "prueba": "explicar los pasos",
+    "objecion": "no tengo tiempo",
+    "texto": "Escuchas la conversación una vez. La repites en voz alta. Y la usas esa misma tarde con la primera mesa. No hay gramática ni deberes: hay turno."
+   },
+   "B07": {
+    "angulo": 47,
+    "prueba": "pantallas reales de la clase",
+    "objecion": "¿y tú quién eres?",
+    "texto": "Primero, las siete conversaciones en un mapa. Después ensayamos dos en directo. Y al final te explico cómo seguir por tu cuenta. La da Marta, que ha sido jefa de sala. [PRUEBA: años de experiencia, pendiente]"
+   },
+   "B08": {
+    "angulo": 50,
+    "prueba": "admisión de una limitación",
+    "objecion": "es complicado",
+    "texto": "Aquí no vas a aprender a escribir un correo ni a hablar de política. Vas a aprender a llevar una mesa. Si eso es lo que te hace falta mañana, sí es para ti."
+   },
+   "B09": {
+    "angulo": 61,
+    "prueba": "muestra gratuita",
+    "objecion": "la IA lo hace gratis",
+    "texto": "Es la bienvenida completa: qué dices tú, qué te contestan y cómo suena. Un traductor te da la frase; esto te da el ensayo para no mirar el móvil delante del cliente."
+   },
+   "B10": {
+    "angulo": 56,
+    "prueba": "motivo de la fecha",
+    "objecion": "no tengo tiempo",
+    "texto": "La hago en directo porque ensayamos con vosotros, y a las 18:00 porque a esa hora casi nadie ha empezado el servicio. Una hora y vuelves al turno con dos conversaciones preparadas."
+   }
+  },
+  "cierres": {
+   "C01": {
+    "estimulo": "coherencia con el dolor",
+    "texto": "Toca el botón, déjame tu email y el jueves te enseño qué estudiar en su lugar."
+   },
+   "C02": {
+    "estimulo": "curiosidad",
+    "texto": "Apúntate a la clase gratuita y te enseño las siete. Están en el enlace."
+   },
+   "C03": {
+    "estimulo": "beneficio emocional",
+    "texto": "Regístrate gratis y que la próxima mesa la cojas tú."
+   },
+   "C04": {
+    "estimulo": "facilidad",
+    "texto": "Es una clase, no una matrícula: tocas, te apuntas en un minuto y te llega el enlace."
+   },
+   "C05": {
+    "estimulo": "demostración",
+    "texto": "Toca y ensaya la primera conmigo el jueves."
+   },
+   "C06": {
+    "estimulo": "desafío",
+    "texto": "Pruébalo un solo día. Apúntate y te mando la primera conversación."
+   },
+   "C07": {
+    "estimulo": "transparencia",
+    "texto": "Si te encaja, reserva tu acceso gratuito aquí abajo."
+   },
+   "C08": {
+    "estimulo": "filtro",
+    "texto": "Si llevas mesas, toca el botón. Si no, comparte esto con quien las lleva."
+   },
+   "C09": {
+    "estimulo": "regalo",
+    "texto": "Toca, dime a qué email te la envío y la tienes hoy."
+   },
+   "C10": {
+    "estimulo": "fecha real",
+    "texto": "Apúntate antes del jueves a las 18:00 y te aviso cuando empiece."
+   }
+  }
+ },
+ "anuncios": [
+  {
+   "codigo": "demo-26-cap-vid-01-g1",
+   "nivel": "inconsciente",
+   "angulo": "05",
+   "formato": "16",
+   "gancho": "H01",
+   "cuerpo": "B01",
+   "cierre": "C01"
+  },
+  {
+   "codigo": "demo-26-cap-vid-02-g1",
+   "nivel": "inconsciente",
+   "angulo": "07",
+   "formato": "43",
+   "gancho": "H02",
+   "cuerpo": "B02",
+   "cierre": "C02"
+  },
+  {
+   "codigo": "demo-26-cap-vid-03-g1",
+   "nivel": "problema",
+   "angulo": "01",
+   "formato": "02",
+   "gancho": "H03",
+   "cuerpo": "B03",
+   "cierre": "C03"
+  },
+  {
+   "codigo": "demo-26-cap-vid-04-g1",
+   "nivel": "problema",
+   "angulo": "08",
+   "formato": "50",
+   "gancho": "H04",
+   "cuerpo": "B04",
+   "cierre": "C04"
+  },
+  {
+   "codigo": "demo-26-cap-vid-05-g1",
+   "nivel": "solucion",
+   "angulo": "22",
+   "formato": "28",
+   "gancho": "H05",
+   "cuerpo": "B05",
+   "cierre": "C05"
+  },
+  {
+   "codigo": "demo-26-cap-vid-06-g1",
+   "nivel": "solucion",
+   "angulo": "26",
+   "formato": "41",
+   "gancho": "H06",
+   "cuerpo": "B06",
+   "cierre": "C06"
+  },
+  {
+   "codigo": "demo-26-cap-vid-07-g1",
+   "nivel": "producto",
+   "angulo": "47",
+   "formato": "08",
+   "gancho": "H07",
+   "cuerpo": "B07",
+   "cierre": "C07"
+  },
+  {
+   "codigo": "demo-26-cap-vid-08-g1",
+   "nivel": "producto",
+   "angulo": "50",
+   "formato": "26",
+   "gancho": "H08",
+   "cuerpo": "B08",
+   "cierre": "C08"
+  },
+  {
+   "codigo": "demo-26-cap-vid-09-g1",
+   "nivel": "oferta",
+   "angulo": "61",
+   "formato": "30",
+   "gancho": "H09",
+   "cuerpo": "B09",
+   "cierre": "C09"
+  },
+  {
+   "codigo": "demo-26-cap-vid-10-g1",
+   "nivel": "oferta",
+   "angulo": "56",
+   "formato": "38",
+   "gancho": "H10",
+   "cuerpo": "B10",
+   "cierre": "C10"
+  }
+ ]
+}

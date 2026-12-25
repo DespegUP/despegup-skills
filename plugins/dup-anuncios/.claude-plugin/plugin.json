@@ -1,10 +1,10 @@
 {
   "name": "dup-anuncios",
-  "description": "Metodología creativa Alquimia para anuncios: ángulos, reframes, captación, retargeting y estilo.",
-  "version": "1.2.0",
+  "description": "Creatividades para anuncios: criterio de ángulos Alquimia y fábrica de tandas 2x5 con biblioteca de ángulos, ganchos y formatos.",
+  "version": "1.3.0",
   "author": {
     "name": "DespegUP",
     "email": "john@despegup.com"
   },
-  "keywords": ["anuncios", "angulos", "meta-ads", "copywriting", "alquimia"]
+  "keywords": ["anuncios", "angulos", "meta-ads", "copywriting", "alquimia", "tandas", "formatos"]
 }

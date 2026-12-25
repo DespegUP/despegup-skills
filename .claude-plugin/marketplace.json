@@ -9,12 +9,17 @@
     {
       "name": "dup-anuncios",
       "source": "./plugins/dup-anuncios",
-      "description": "Metodología creativa Alquimia para anuncios: ángulos, reframes, captación, retargeting y estilo."
+      "description": "Creatividades para anuncios: criterio de ángulos Alquimia y fábrica de tandas 2x5 con biblioteca de ángulos, ganchos y formatos."
     },
     {
       "name": "dup-video",
       "source": "./plugins/dup-video",
       "description": "Análisis de vídeo con ojos de editor: por qué retiene o se viraliza y receta replicable para el editor (Gemini CLI + ffmpeg)."
+    },
+    {
+      "name": "dup-reels",
+      "source": "./plugins/dup-reels",
+      "description": "Guiones de reels para el canal orgánico: tandas, diez estructuras de contenido, esqueleto de retención y plan de grabación."
     }
   ]
 }

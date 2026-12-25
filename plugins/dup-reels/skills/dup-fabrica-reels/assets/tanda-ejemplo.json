@@ -1,0 +1,111 @@
+{
+ "proyecto": "demo-26",
+ "reels": [
+  {
+   "codigo": "reel-01-guion",
+   "funcion": "alcance",
+   "angulo": "07",
+   "formato": "Habla y hace",
+   "persona": "Marta",
+   "avatar": "Camarero que evita las mesas en inglés",
+   "pantalla": "No necesitas «saber inglés»",
+   "se_ve": "Marta monta una mesa mientras habla.",
+   "gancho2": "El mejor camarero que he tenido en inglés no sabía decir ni su edad.",
+   "bloques": {
+    "gancho": "Para atender una mesa en inglés no te hace falta saber inglés.",
+    "apertura": "Ya. Yo también creía que primero venía el idioma y después el trabajo.",
+    "pendiente": "Pero fíjate en lo que se dice de verdad en una mesa.",
+    "desarrollo": "Bienvenida. Bebidas. Alergias. Qué me recomiendas. La cuenta. Es la misma conversación veinte veces al día. Eso no se estudia como un idioma: se ensaya como una obra de teatro.",
+    "cierre": "Nivel tienes de sobra. Te falta ensayo.",
+    "matiz": "Para charlar de fútbol con el cliente sí necesitas más. Para que cene bien, no.",
+    "cta": "Mándaselo a ese compañero que siempre te pasa las mesas de fuera."
+   },
+   "palabra": "",
+   "texto": "Llevas años diciendo «yo es que de inglés, nada» y tomas nota de cuarenta mesas cada noche.\n\nEn sala se repiten siempre las mismas conversaciones. Y lo que se repite se puede ensayar.\n\nMándaselo a quien siempre te pasa las mesas de fuera.",
+   "estructura": "hablado"
+  },
+  {
+   "codigo": "reel-02-casillas",
+   "funcion": "guardados",
+   "estructura": "casillas",
+   "angulo": "26",
+   "formato": "Copy en papel",
+   "persona": "Marta",
+   "avatar": "Camarero que siempre deja el inglés para septiembre",
+   "pantalla": "Tu inglés, en 4 casillas",
+   "se_ve": "Una comanda doblada en cuatro. Marta la va rellenando.",
+   "gancho2": "Llevas tres veranos diciendo que este invierno te pones con el inglés.",
+   "bloques": {
+    "gancho": "«En septiembre me pongo con el inglés.» Coge una comanda y dóblala en cuatro.",
+    "apertura": "Normal que lo dejes: «aprender inglés» es enorme y no hay por dónde cogerlo. Una mesa, en cambio, cabe en un papel.",
+    "casillas": [
+     "Primera casilla. ¿Qué mesa te da más apuro? Escríbela con detalle: la de seis, la de las alergias, la que se queja.",
+     "Segunda. ¿Cuál es la frase que nunca te sale? Una. En español, tal como la dirías.",
+     "Tercera. ¿Cómo se dice? Búscala, escríbela y dila en voz alta cinco veces, aunque te dé vergüenza. En la cámara frigorífica no te oye nadie.",
+     "Y la cuarta. ¿Cuándo la vas a usar? Pon un turno. El viernes por la noche, por ejemplo."
+    ],
+    "cierre": "Métela en el delantal. La lees antes de abrir y el viernes la gastas.",
+    "cta": "Comenta COMANDA y te envío la plantilla con cuatro ejemplos hechos."
+   },
+   "retencion": {
+    "prueba": "Esta es la mía, del primer verano que trabajé en la costa. [PRUEBA: confirmar que Marta la conserva, pendiente]",
+    "bucle1": "Hasta aquí es fácil. La que casi todos dejan en blanco viene ahora.",
+    "bucle2": "Y sin la última, las otras tres no sirven de nada."
+   },
+   "cta_tiktok": "Tienes la plantilla en el enlace de la bio.",
+   "palabra": "COMANDA",
+   "texto": "«Aprender inglés» no cabe en un turno. Una frase, sí.\n\nDobla una comanda en cuatro: la mesa, la frase, cómo se dice y cuándo la usas.\n\nComenta COMANDA y te envío la plantilla con cuatro ejemplos."
+  },
+  {
+   "codigo": "reel-03-senales",
+   "funcion": "alcance",
+   "estructura": "senales",
+   "angulo": "13",
+   "formato": "Habla y hace",
+   "persona": "Marta",
+   "avatar": "Camarero que esquiva mesas",
+   "pantalla": "¿Tú también las esquivas?",
+   "se_ve": "Marta seca copas detrás de la barra.",
+   "gancho2": "Hay un cansancio de hostelería que no viene de estar de pie.",
+   "bloques": {
+    "gancho": "Oyes hablar inglés en la puerta y de repente tienes muchísimo que hacer en la cocina.",
+    "apertura": "Nos ha pasado a casi todos. Nadie te enseñó esta parte y se supone que ya la sabías.",
+    "senales": [
+     "Una: cambias mesas con un compañero y dices que es por la zona.",
+     "Dos: sonríes, asientes y vas a preguntarle a otro qué te han pedido.",
+     "Tres: te sabes la carta entera y con ellos señalas con el dedo."
+    ],
+    "giro": "¿Desde cuándo eres tú el que se esconde? Si en español esa mesa te la comes.",
+    "cierre": "Esconderte mejor no lo arregla. Ensayar esa conversación una vez, sí.",
+    "cta": "Mándaselo al compañero que siempre te cambia la mesa."
+   },
+   "palabra": "",
+   "texto": "Lo de «voy un momento a cocina» lo hemos hecho muchos.\n\nNo te falta oficio. Te falta haber ensayado esa conversación.\n\nMándaselo a quien siempre te cambia la mesa."
+  },
+  {
+   "codigo": "reel-04-oficio",
+   "funcion": "vinculo",
+   "estructura": "definicion",
+   "angulo": "51",
+   "formato": "Texto sobre plano",
+   "persona": "Marta (voz)",
+   "avatar": "Camarero con años de sala",
+   "pantalla": "Tener oficio es…",
+   "se_ve": "Planos de un local que abre: sillas, luz, primera mesa.",
+   "gancho2": "Llevar bien una sala no se nota. Se nota cuando falta.",
+   "bloques": {
+    "gancho": "Tener oficio es llegar a una mesa difícil y que nadie lo note.",
+    "lista": [
+     "Es corregir una comanda sin buscar culpables.",
+     "Decir que no queda sin pedir perdón cuatro veces.",
+     "Atender en otro idioma sin saberlo todo.",
+     "Y salir a las dos de la mañana sin llevarte el turno a casa."
+    ],
+    "cierre": "Te equivocas como todos, y la mesa cena bien igual.",
+    "cta": "Si tu oficio es este, sígueme."
+   },
+   "palabra": "",
+   "texto": "Hay trabajos que solo se ven cuando se hacen mal.\n\nEste es para quien lleva años haciéndolo bien."
+  }
+ ]
+}

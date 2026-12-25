@@ -7,10 +7,12 @@ Catálogo con la documentación de cada plugin (para qué sirve, cómo se instal
 | Plugin | Skill | Para qué |
 |---|---|---|
 | `dup-anuncios` | `/dup-anuncios:angulos` | Criterio de ángulos de la metodología Alquimia: auditar anuncios, generar ángulos express y flujos profundos (Deep Layer, Reframe Engine, Angle Forge captación y retargeting) |
+| `dup-anuncios` | `/dup-anuncios:dup-fabrica-anuncios` | Fabrica tandas de anuncios (campaña 2x5): 78 ángulos, 64 ganchos y 50 formatos, matriz de piezas validada por script, guiones e iteración con datos |
+| `dup-reels` | `/dup-reels:dup-fabrica-reels` | Guiones de reels orgánicos: tandas, 10 estructuras, esqueleto de retención, reciclado de pódcast o directos y plan de grabación |
 | `dup-video` | `/dup-video:analisis-edicion` | Analiza cómo está editado un vídeo (hook, cadencia, planos, zooms, textos, tipografías, animaciones, voz, sonido), por qué retiene y una receta para el editor |
 | `dup-video` | `/dup-video:doctor` | Comprueba que está todo listo (CLI `gemini-api`, clave, saldo, `ffmpeg`, `yt-dlp`) y dice cómo arreglar lo que falte. Pásalo la primera vez |
 
-> ⚠️ Mantén este repositorio **privado**. Contiene metodología de un programa de formación (Alquimia).
+> ⚠️ Mantén este repositorio **privado**. Contiene metodología y bibliotecas de programas de formación de pago (Alquimia, entre otros).
 
 ## 1. Subirlo a GitHub (una sola vez)
 
@@ -31,6 +33,7 @@ Dentro de Claude Code:
 ```
 /plugin marketplace add TU-USUARIO/despegup-skills
 /plugin install dup-anuncios@despegup
+/plugin install dup-reels@despegup
 ```
 
 O desde la terminal:
@@ -54,6 +57,13 @@ La skill se activa sola cuando trabajas con anuncios, hooks, guiones o ángulos.
 /dup-anuncios:angulos dame 5 ángulos express para [oferta] dirigidos a [avatar]
 /dup-anuncios:angulos modo profundo: mapa de creencias del avatar de docs/avatar.md
 ```
+
+```
+/dup-anuncios:dup-fabrica-anuncios 10 anuncios de captación para [proyecto]
+/dup-reels:dup-fabrica-reels 6 reels para [marca]; habla [persona]; busco alcance y guardados
+```
+
+**¿`angulos` o `dup-fabrica-anuncios`?** `angulos` para auditar una pieza o trabajar un ángulo a fondo; la fábrica, para producir una tanda completa.
 
 ```
 /dup-video:analisis-edicion analiza la edición de C:/ruta/reel.mp4 — tuvo 1,2 M views en Instagram
@@ -125,8 +135,20 @@ despegup-skills/
 │   └── skills/doctor/
 │       ├── SKILL.md
 │       └── scripts/doctor.py             (diagnóstico de requisitos)
+├── plugins/dup-reels/
+│   ├── .claude-plugin/plugin.json
+│   └── skills/dup-fabrica-reels/
+│       ├── SKILL.md
+│       ├── references/                   (estructuras, guion, ángulos, ganchos, formatos…)
+│       ├── scripts/comprobar_tanda.py    (valida la tanda)
+│       └── assets/tanda-ejemplo.json
 └── plugins/dup-anuncios/
     ├── .claude-plugin/plugin.json
+    ├── skills/dup-fabrica-anuncios/
+    │   ├── SKILL.md
+    │   ├── references/                   (método, 78 ángulos, ganchos, formatos, datos)
+    │   ├── scripts/matriz.py             (valida y multiplica piezas)
+    │   └── assets/tanda-ejemplo.json
     └── skills/angulos/
         ├── SKILL.md
         └── references/

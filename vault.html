@@ -247,7 +247,7 @@ const PLUGINS = [
   {
     id: "dup-anuncios",
     nombre: "dup-anuncios",
-    version: "1.2.0",
+    version: "1.3.0",
     estado: "Activo",
     resumen: "Criterio de ángulos publicitarios para crear, revisar y auditar anuncios de captación y retargeting.",
     etiquetas: ["anuncios", "ángulos", "hooks", "Meta Ads", "retargeting", "copy"],
@@ -281,6 +281,26 @@ const PLUGINS = [
           ["estilo-y-ejecucion.md", "Estilos, formatos, producción y reglas de Meta"],
           ["mapa-investigacion.md", "Qué bloque de la investigación del avatar alimenta cada parte"]
         ]
+      },
+      {
+        nombre: "dup-fabrica-anuncios",
+        comando: "/dup-anuncios:dup-fabrica-anuncios",
+        descripcion: "Se activa sola cuando pides una tanda, ola o lote de anuncios, creatividades nuevas o variaciones de un ganador. Para auditar una pieza o trabajar un ángulo a fondo, usa angulos.",
+        modos: [
+          { modo: "Tanda", cuando: "Necesitas una campaña u ola nueva", entrega: "Tabla de 10 ángulos para aprobar y, después, guiones con códigos de pieza" },
+          { modo: "Anuncio suelto", cuando: "Quieres un anuncio o ideas", entrega: "3 ángulos con recomendación y guion" },
+          { modo: "Voz del cliente", cuando: "Pegas comentarios o reseñas", entrega: "Frases literales, dolores, objeciones y ángulos" },
+          { modo: "Iterar", cuando: "Traes resultados o un ganador", entrega: "Qué piezas repetir y la tanda siguiente" }
+        ],
+        ejemplos: [
+          "/dup-anuncios:dup-fabrica-anuncios 10 anuncios de captación para [proyecto]",
+          "/dup-anuncios:dup-fabrica-anuncios saca dolores y objeciones de estos comentarios: [pega]"
+        ],
+        archivos: [
+          ["references/angulos-indice.md", "Los 78 ángulos por nivel de conciencia y lo que exige cada uno"],
+          ["references/formatos.md", "50 formatos de vídeo y piezas sin vídeo"],
+          ["scripts/matriz.py", "Valida la tanda y genera variaciones con 2 o más piezas distintas"]
+        ]
       }
     ],
     requisitos: [
@@ -289,6 +309,51 @@ const PLUGINS = [
     ],
     notas: [
       "Basado en la metodología Alquimia. Contenido de formación de pago: el repo debe seguir siendo privado."
+    ]
+  },
+  {
+    id: "dup-reels",
+    nombre: "dup-reels",
+    version: "1.0.0",
+    estado: "Activo",
+    resumen: "Guiones de reels para el canal orgánico, por tandas o sueltos, con estructuras y funciones variadas.",
+    etiquetas: ["reels", "orgánico", "Instagram", "TikTok", "guiones"],
+    paraQue: [
+      "Planificar y escribir tandas de reels para una marca, un cliente o la fase de un lanzamiento.",
+      "Variar de verdad: 62 ángulos, 10 estructuras y formatos según la función (alcance, guardados, vínculo, conversación, registro).",
+      "Convertir pódcast, directos, PLC y newsletters en reels."
+    ],
+    skills: [
+      {
+        nombre: "dup-fabrica-reels",
+        comando: "/dup-reels:dup-fabrica-reels",
+        descripcion: "Se activa sola cuando pides reels, guiones o ideas para redes de un proyecto o marca.",
+        modos: [
+          { modo: "Tanda", cuando: "Varios reels o un calendario", entrega: "Tabla para aprobar, guiones y plan de grabación" },
+          { modo: "Reel suelto", cuando: "Un reel o ideas", entrega: "Tres enfoques y el guion elegido" },
+          { modo: "Revisar", cuando: "Traes un guion", entrega: "Solo las frases que cambian, con su motivo" },
+          { modo: "Reciclar", cuando: "Traes un pódcast, directo, PLC o newsletter", entrega: "Recortes y guiones" },
+          { modo: "Aprender", cuando: "Traes datos de reels publicados", entrega: "Qué repetir y la tanda siguiente" }
+        ],
+        ejemplos: [
+          "/dup-reels:dup-fabrica-reels 6 reels para [marca]; habla [persona]; busco alcance y guardados",
+          "/dup-reels:dup-fabrica-reels un reel sobre [tema] con la hoja en 4 casillas y esqueleto de retención",
+          "/dup-reels:dup-fabrica-reels saca reels de este directo: [transcripción]"
+        ],
+        archivos: [
+          ["references/estructuras.md", "Las 10 estructuras y el esqueleto de retención"],
+          ["references/seleccion.md", "Qué ángulo usar según la función del reel"],
+          ["scripts/comprobar_tanda.py", "Comprueba bloques, duración, ángulos y palabras de «comenta X»"]
+        ]
+      }
+    ],
+    requisitos: [
+      "Mejor con el conector DUP Brain (o S&P Brain) activo. Sin él, pide el contexto en un solo mensaje.",
+      "Python para el comprobador (solo biblioteca estándar)."
+    ],
+    notas: [
+      "Solo entrega guiones: no publica ni programa nada.",
+      "Incluye bibliotecas basadas en formación de pago: el repo debe seguir siendo privado."
     ]
   },
   {
