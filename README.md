@@ -21,7 +21,7 @@ cd despegup-skills
 git init
 git add .
 git commit -m "Plugin alquimia v1.0.0"
-gh repo create TU-USUARIO/despegup-skills --private --source=. --push
+gh repo create DespegUP/despegup-skills --private --source=. --push
 ```
 
 Sin `gh`: crea el repo privado en github.com, después `git remote add origin ...` y `git push -u origin main`.
@@ -31,7 +31,7 @@ Sin `gh`: crea el repo privado en github.com, después `git remote add origin ..
 Dentro de Claude Code:
 
 ```
-/plugin marketplace add TU-USUARIO/despegup-skills
+/plugin marketplace add DespegUP/despegup-skills
 /plugin install dup-anuncios@despegup
 /plugin install dup-reels@despegup
 ```
@@ -39,7 +39,7 @@ Dentro de Claude Code:
 O desde la terminal:
 
 ```bash
-claude plugin marketplace add TU-USUARIO/despegup-skills
+claude plugin marketplace add DespegUP/despegup-skills
 claude plugin install dup-anuncios@despegup --scope project
 ```
 
@@ -87,7 +87,7 @@ Añade esto al `.claude/settings.json` del proyecto y súbelo al repo:
 {
   "extraKnownMarketplaces": {
     "despegup": {
-      "source": { "source": "github", "repo": "TU-USUARIO/despegup-skills" }
+      "source": { "source": "github", "repo": "DespegUP/despegup-skills" }
     }
   },
   "enabledPlugins": {
