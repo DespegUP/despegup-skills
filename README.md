@@ -1,161 +1,151 @@
 # DespegUP Skills
 
-Marketplace privado de plugins de Claude Code de DespegUP.
+Plugins de Claude Code para crear anuncios, escribir reels y analizar vídeos con el método de DespegUP. Le pides a Claude lo que necesitas, con tus palabras, y trabaja con nuestro criterio.
 
-Catálogo con la documentación de cada plugin (para qué sirve, cómo se instala y cómo se usa): abre [`vault.html`](vault.html) en el navegador.
+## ¿Qué necesitas hacer?
 
-| Plugin | Skill | Para qué |
+| Quiero… | Instala | Qué te entrega |
 |---|---|---|
-| `dup-anuncios` | `/dup-anuncios:angulos` | Criterio de ángulos: auditar anuncios, generar ángulos express y flujos profundos (Deep Layer, Reframe Engine, Angle Forge captación y retargeting) |
-| `dup-anuncios` | `/dup-anuncios:dup-fabrica-anuncios` | Fabrica tandas de anuncios (campaña 2x5): 78 ángulos, 64 ganchos y 50 formatos, matriz de piezas validada por script, guiones e iteración con datos |
-| `dup-reels` | `/dup-reels:dup-fabrica-reels` | Guiones de reels orgánicos: tandas, 10 estructuras, esqueleto de retención, reciclado de pódcast o directos y plan de grabación |
-| `dup-video` | `/dup-video:analisis-edicion` | Analiza cómo está editado un vídeo (hook, cadencia, planos, zooms, textos, tipografías, animaciones, voz, sonido), por qué retiene y una receta para el editor |
-| `dup-video` | `/dup-video:doctor` | Comprueba que está todo listo (CLI `gemini-api`, clave, saldo, `ffmpeg`, `yt-dlp`) y dice cómo arreglar lo que falte. Pásalo la primera vez |
+| Crear una tanda de anuncios | [`dup-anuncios`](#dup-anuncios) | 10 ángulos para aprobar y, después, los guiones |
+| Revisar un anuncio o buscar ángulos | [`dup-anuncios`](#dup-anuncios) | Qué falla y cómo reescribirlo, o de 3 a 5 ángulos listos para producir |
+| Escribir guiones de reels | [`dup-reels`](#dup-reels) | Tabla de ideas para aprobar, guiones y plan de grabación |
+| Saber por qué funciona un vídeo | [`dup-video`](#dup-video) | Informe de la edición y receta para tu editor |
 
-> ⚠️ Mantén este repositorio **privado**. Contiene metodología y bibliotecas de programas de formación de pago.
+## Instalación
 
-## 1. Subirlo a GitHub (una sola vez)
+Necesitas [Claude Code](https://claude.com/claude-code) y acceso a este repositorio con tu cuenta de GitHub (inicia sesión en tu ordenador con `gh auth login`).
 
-```bash
-cd despegup-skills
-git init
-git add .
-git commit -m "Primera versión"
-gh repo create DespegUP/despegup-skills --private --source=. --push
-```
-
-Sin `gh`: crea el repo privado en github.com, después `git remote add origin ...` y `git push -u origin main`.
-
-## 2. Instalarlo en cualquier proyecto
-
-Dentro de Claude Code:
+**1.** Abre Claude Code y añade el catálogo de DespegUP. Solo se hace una vez:
 
 ```
 /plugin marketplace add DespegUP/despegup-skills
+```
+
+**2.** Instala los plugins que vayas a usar:
+
+```
 /plugin install dup-anuncios@despegup
+```
+
+```
 /plugin install dup-reels@despegup
 ```
 
-O desde la terminal:
-
-```bash
-claude plugin marketplace add DespegUP/despegup-skills
-claude plugin install dup-anuncios@despegup --scope project
+```
+/plugin install dup-video@despegup
 ```
 
-- `--scope user`: disponible en todos tus proyectos.
-- `--scope project`: solo en el proyecto actual (queda registrado en `.claude/settings.json`).
-
-Al ser un repo privado, Claude Code usa tus credenciales de git (`gh auth login` o SSH).
-
-## 3. Usarlo
-
-La skill se activa sola cuando trabajas con anuncios, hooks, guiones o ángulos. También puedes llamarla directamente:
+**3.** Reinicia Claude Code y haz tu primera petición:
 
 ```
-/dup-anuncios:angulos audita este anuncio: [pega el guion]
-/dup-anuncios:angulos dame 5 ángulos express para [oferta] dirigidos a [avatar]
-/dup-anuncios:angulos modo profundo: mapa de creencias del avatar de docs/avatar.md
+Dame 5 ángulos para [tu oferta] dirigidos a [tu cliente ideal]
 ```
+
+`dup-video` necesita [una configuración previa](#configurar-dup-video). Los otros dos funcionan nada más instalarlos.
+
+## Cómo se usan
+
+Escribe lo que necesitas y Claude elige la herramienta. Si quieres elegirla tú, empieza el mensaje con su comando. Cambia lo que va entre corchetes por tus datos.
+
+### dup-anuncios
+
+**Crear anuncios nuevos** · `/dup-anuncios:dup-fabrica-anuncios`
 
 ```
 /dup-anuncios:dup-fabrica-anuncios 10 anuncios de captación para [proyecto]
+```
+
+```
+/dup-anuncios:dup-fabrica-anuncios saca dolores y objeciones de estos comentarios: [pega los comentarios]
+```
+
+También prepara variaciones de un anuncio ganador si le pasas los resultados.
+
+**Revisar un anuncio o trabajar un ángulo** · `/dup-anuncios:angulos`
+
+```
+/dup-anuncios:angulos audita este anuncio: [pega el guion]
+```
+
+```
+/dup-anuncios:angulos dame 5 ángulos express para [oferta] dirigidos a [avatar]
+```
+
+```
+/dup-anuncios:angulos 15 ángulos de retargeting para quien vio la VSL y no compró
+```
+
+### dup-reels
+
+**Escribir reels para redes, sin publicidad** · `/dup-reels:dup-fabrica-reels`
+
+```
 /dup-reels:dup-fabrica-reels 6 reels para [marca]; habla [persona]; busco alcance y guardados
 ```
 
-**¿`angulos` o `dup-fabrica-anuncios`?** `angulos` para auditar una pieza o trabajar un ángulo a fondo; la fábrica, para producir una tanda completa.
+```
+/dup-reels:dup-fabrica-reels saca reels de este directo: [pega la transcripción]
+```
 
 ```
-/dup-video:analisis-edicion analiza la edición de C:/ruta/reel.mp4 — tuvo 1,2 M views en Instagram
+/dup-reels:dup-fabrica-reels revisa este guion: [pega el guion]
+```
+
+Entrega guiones: no publica ni programa nada.
+
+### dup-video
+
+**Analizar cómo está editado un vídeo** · `/dup-video:analisis-edicion`
+
+```
+/dup-video:analisis-edicion analiza la edición de C:/ruta/reel.mp4, tuvo 1,2 M de visualizaciones en Instagram
+```
+
+```
+/dup-video:analisis-edicion por qué funciona este vídeo: [enlace de YouTube, TikTok o Instagram]
+```
+
+```
 /dup-video:analisis-edicion compara la edición de estos 5 reels y dame una receta para el editor
 ```
 
-**dup-video necesita configuración previa** (una vez por equipo):
+Lo mejor es pasarle el archivo del vídeo: el análisis sale más preciso que con un enlace.
 
-1. CLI oficial `gemini-api` instalado (`gemini-api version` debe responder).
-2. Clave de la API creada en https://aistudio.google.com/apikey y guardada **desde tu terminal** con `gemini-api configure --interactive`. El proyecto de AI Studio necesita saldo.
-3. `ffmpeg` en el PATH (Windows: `winget install Gyan.FFmpeg`). Opcional: `pip install yt-dlp` para URLs de TikTok/Instagram.
-4. Comprueba todo con `/dup-video:doctor`.
+## Para que el resultado sea mejor
 
-Funciona mejor si el proyecto tiene la investigación del avatar, la oferta y el contexto de la marca en archivos (por ejemplo, en `docs/`) o en el `CLAUDE.md`.
+- **Cuenta a quién te diriges y qué vendes.** Si falta algo importante, Claude te lo pregunta antes de escribir.
+- **Aporta pruebas reales:** testimonios, casos, cifras o garantía.
+- **Guarda la información en la carpeta del proyecto** (avatar, oferta, marca) y no tendrás que repetirla.
+- **Revisa los corchetes.** `[suposición]` y `[DATO: …, pendiente]` marcan lo que tienes que confirmar o completar antes de publicar.
 
-## 4. Compartirlo con el equipo en un proyecto
+## Configurar dup-video
 
-Añade esto al `.claude/settings.json` del proyecto y súbelo al repo:
+Se hace una vez por ordenador. Cada análisis usa la API de Gemini y **gasta saldo de tu cuenta de Google AI Studio**.
 
-```json
-{
-  "extraKnownMarketplaces": {
-    "despegup": {
-      "source": { "source": "github", "repo": "DespegUP/despegup-skills" }
-    }
-  },
-  "enabledPlugins": {
-    "dup-anuncios@despegup": true
-  }
-}
-```
-
-Cada persona necesita acceso al repo privado. Al abrir el proyecto y aceptar la confianza de la carpeta, Claude Code ofrece instalar el marketplace y el plugin.
-
-## 5. Actualizar
-
-1. Edita los archivos y **sube el `version`** en `plugins/dup-anuncios/.claude-plugin/plugin.json` (p. ej. 1.0.0 → 1.1.0). Si no lo subes, Claude Code no detecta la actualización.
-2. Actualiza la ficha del plugin en `vault.html` (lista `PLUGINS`).
-3. Haz `git push`.
-4. En cada equipo: `/plugin` → Marketplaces → despegup → Update, o desde la terminal:
-
-```bash
-claude plugin marketplace update despegup
-claude plugin update dup-anuncios@despegup
-```
-
-## 6. Añadir más skills o plugins
-
-- **Otra skill dentro de dup-anuncios:** crea `plugins/dup-anuncios/skills/<nombre>/SKILL.md` y se invocará como `/dup-anuncios:<nombre>`.
-- **Un plugin nuevo:** crea `plugins/<plugin>/` con su `.claude-plugin/plugin.json` y añádelo a la lista `plugins` de `.claude-plugin/marketplace.json`.
-
-Antes de subir, valida:
-
-```bash
-claude plugin validate .
-```
-
-## Estructura
+1. Instala `gemini-api`, la herramienta de terminal oficial de la API de Gemini.
+2. Crea una clave en [Google AI Studio](https://aistudio.google.com/apikey) y comprueba que el proyecto tiene saldo.
+3. Guarda la clave desde tu terminal con `gemini-api configure --interactive`. **No la pegues nunca en el chat.**
+4. Instala `ffmpeg`. En Windows: `winget install Gyan.FFmpeg`. Necesitas también Python 3.9 o superior.
+5. Solo para enlaces de TikTok o Instagram: `pip install yt-dlp`.
+6. Abre una terminal nueva, entra en Claude Code y comprueba que está todo listo:
 
 ```
-despegup-skills/
-├── .claude-plugin/marketplace.json
-├── plugins/dup-video/
-│   ├── .claude-plugin/plugin.json
-│   ├── skills/analisis-edicion/
-│   │   ├── SKILL.md
-│   │   ├── scripts/analizar_edicion.py   (ffmpeg + gemini-api)
-│   │   └── prompts/                      (sistema.md, analisis.md: editables)
-│   └── skills/doctor/
-│       ├── SKILL.md
-│       └── scripts/doctor.py             (diagnóstico de requisitos)
-├── plugins/dup-reels/
-│   ├── .claude-plugin/plugin.json
-│   └── skills/dup-fabrica-reels/
-│       ├── SKILL.md
-│       ├── references/                   (estructuras, guion, ángulos, ganchos, formatos…)
-│       ├── scripts/comprobar_tanda.py    (valida la tanda)
-│       └── assets/tanda-ejemplo.json
-└── plugins/dup-anuncios/
-    ├── .claude-plugin/plugin.json
-    ├── skills/dup-fabrica-anuncios/
-    │   ├── SKILL.md
-    │   ├── references/                   (método, 78 ángulos, ganchos, formatos, datos)
-    │   ├── scripts/matriz.py             (valida y multiplica piezas)
-    │   └── assets/tanda-ejemplo.json
-    └── skills/angulos/
-        ├── SKILL.md
-        └── references/
-            ├── capas-de-angulo.md        (Deep Layer)
-            ├── creencias-y-reframes.md   (Reframe Engine)
-            ├── captacion.md              (Angle Forge Captación)
-            ├── retargeting.md            (Angle Forge Retargeting)
-            ├── estilo-y-ejecucion.md     (ponencias de Hugo, sep 2026)
-            └── mapa-investigacion.md     (bloques de Avatar Research y Story Architect)
+/dup-video:doctor
 ```
+
+Si falta algo, te dice qué es y cómo arreglarlo.
+
+## Si algo no funciona
+
+| Qué pasa | Qué hacer |
+|---|---|
+| No puedes añadir el catálogo | Comprueba que ves este repositorio con tu cuenta de GitHub y ejecuta `gh auth login` |
+| No aparecen los comandos | Reinicia Claude Code y mira en `/plugin` si el plugin está instalado |
+| Falla el análisis de vídeo | Ejecuta `/dup-video:doctor` |
+| Quieres la última versión | En la terminal, ejecuta `claude plugin marketplace update despegup` y después `claude plugin update dup-anuncios@despegup` (o el plugin que uses). Reinicia Claude Code |
+
+---
+
+🔒 Repositorio privado: contiene metodología de formación de pago. No lo compartas fuera del equipo.
+
+¿Editas los plugins? Consulta [MANTENIMIENTO.md](MANTENIMIENTO.md).
